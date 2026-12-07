@@ -1,0 +1,270 @@
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-surface);
+  --color-card-foreground: var(--ui-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-danger);
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-info: var(--ui-info);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-border);
+  --color-ring: var(--ui-ring);
+  --font-sans: var(--ui-font-sans);
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --radius-xl: var(--ui-radius-xl);
+  --color-dark: var(--ui-dark);
+  --color-foreground-secondary: var(--ui-foreground-secondary);
+  --color-info-soft: var(--ui-info-soft);
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--ui-font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --ui-background: #07162b;
+  --ui-surface: #0d1c33;
+  --ui-surface-muted: #14243b;
+  --ui-foreground: #e8eef8;
+  --ui-foreground-secondary: #b9c7dc;
+  --ui-muted-foreground: #8293ad;
+  --ui-primary: #2864ed;
+  --ui-primary-hover: #1d55d6;
+  --ui-primary-foreground: #ffffff;
+  --ui-secondary: #1b2a42;
+  --ui-secondary-foreground: #d6e2f4;
+  --ui-accent: #010202;
+  --ui-accent-foreground: #e8eef8;
+  --ui-muted: #14243b;
+  --ui-danger: #f06c78;
+  --ui-danger-soft: #3c2533;
+  --ui-success: #46c99a;
+  --ui-success-soft: #163a37;
+  --ui-warning: #f0bd58;
+  --ui-warning-soft: #3b3425;
+  --ui-info: #68a5ff;
+  --ui-info-soft: #1b3150;
+  --ui-border: #263953;
+  --ui-ring: #6da0ff;
+  --ui-dark: #000000; /*  for black color text */
+  --ui-font-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --ui-text-xs: 0.6875rem;
+  --ui-text-sm: 0.8125rem;
+  --ui-text-md: 0.875rem;
+  --ui-text-lg: 1rem;
+  --ui-text-xl: 1.25rem;
+  --ui-text-2xl: 1.5rem;
+  --ui-radius-sm: 0.375rem;
+  --ui-radius-md: 0.375rem;
+  --ui-radius-lg: 0.5rem;
+  --ui-radius-xl: 0.75rem;
+  --ui-shadow-card: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ui-background: #f6f8fc;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f8faff;
+  --ui-foreground: #101b36;
+  --ui-foreground-secondary: #35476a;
+  --ui-muted-foreground: #7182a2;
+  --ui-primary: #2864ed;
+  --ui-primary-hover: #1d55d6;
+  --ui-primary-foreground: #ffffff;
+  --ui-secondary: #eef2ff;
+  --ui-secondary-foreground: #384ab7;
+  --ui-accent: #f1f4fa;
+  --ui-accent-foreground: #263957;
+  --ui-muted: #f1f4fa;
+  --ui-danger: #e5484d;
+  --ui-danger-soft: #fff1f0;
+  --ui-success: #15966a;
+  --ui-success-soft: #e9fbf3;
+  --ui-warning: #bd7400;
+  --ui-warning-soft: #fff7df;
+  --ui-info: #2874e8;
+  --ui-info-soft: #edf4ff;
+  --ui-border: #dce4f0;
+  --ui-ring: #4a7be8;
+  --ui-dark: #000000; 
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ui-background);
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-md);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--ui-background);
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: flex;
+  width: 15.75rem;
+  flex-direction: column;
+  border-right: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  padding: 1rem 0.75rem;
+}
+.sidebar h2 {
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.625rem;
+  color: var(--ui-foreground);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.sidebar nav {
+  display: grid;
+  gap: 0.25rem;
+}
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.375rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--ui-radius-md);
+  color: var(--ui-foreground-secondary);
+  font-size: var(--ui-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.sidebar nav a:hover {
+  background: var(--ui-accent);
+  color: var(--ui-foreground);
+}
+.sidebar nav a.active {
+  background: var(--ui-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.app-content {
+  width: calc(100% - 15.75rem);
+  min-width: 0;
+  margin-left: 15.75rem;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  padding: 0.75rem 1.5rem;
+}
+.topbar strong {
+  color: var(--ui-foreground);
+  font-size: var(--ui-text-sm);
+  font-weight: 650;
+}
+.topbar > span {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ui-foreground-secondary);
+  font-size: var(--ui-text-sm);
+}
+.topbar button {
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-primary);
+  cursor: pointer;
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+}
+.app-content main {
+  padding: 1.5rem;
+}
+.page {
+  color: var(--ui-foreground);
+}
+.page h1 {
+  margin: 0;
+  font-size: var(--ui-text-2xl);
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 720px) {
+  .app-layout {
+    display: block;
+  }
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-border);
+    padding: 0.75rem;
+  }
+  .sidebar h2 {
+    margin-bottom: 0.5rem;
+    padding-inline: 0.25rem;
+  }
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.125rem;
+  }
+  .sidebar nav a {
+    flex: 0 0 auto;
+  }
+  .app-content {
+    width: 100%;
+    margin-left: 0;
+  }
+  .topbar {
+    padding-inline: 0.875rem;
+  }
+  .app-content main {
+    padding: 1rem;
+  }
+}
+
+/* This code is a CSS design system for a web application. It defines the app’s colors, fonts, spacing, buttons, badges, cards, inputs, tables, sidebar navigation, and responsive layout. document.documentElement.dataset.theme = "dark" or light; */
